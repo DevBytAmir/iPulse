@@ -7,4 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- PPG sampling at 250 Hz from the RP2040 PIO timer, with an interrupt-safe FIFO between the timer and the main loop.
+- Beat detection with an adaptive envelope, hysteresis, a refractory period and a settling window, timed by sample count, with a rolling BPM, a heartbeat LED and a scrolling waveform buffer.
+
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main
