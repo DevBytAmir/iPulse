@@ -22,3 +22,5 @@ PPG_WAVEFORM_COLS       = 97     # ends at x=97, left of the divider at x=98
 PPG_WAVEFORM_DECIMATION = 10     # samples averaged per column: 97 columns show 3.9 s
 PPG_WAVEFORM_Y_TOP      = 16
 PPG_WAVEFORM_Y_BOTTOM   = 54
+
+MIN_PPI_COUNT               = 20
