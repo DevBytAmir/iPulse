@@ -12,5 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PPG sampling at 250 Hz from the RP2040 PIO timer, with an interrupt-safe FIFO between the timer and the main loop.
 - Beat detection with an adaptive envelope, hysteresis, a refractory period and a settling window, timed by sample count, with a rolling BPM, a heartbeat LED and a scrolling waveform buffer.
 - Local HRV analysis: mean PPI, mean HR, RMSSD and SDNN.
+- Heart state from RMSSD against the age and gender norms of Nunan et al. (2010): Excellent, Good, Normal, Stressed or Fatigued.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main
