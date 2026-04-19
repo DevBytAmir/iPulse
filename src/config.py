@@ -24,3 +24,5 @@ PPG_WAVEFORM_Y_TOP      = 16
 PPG_WAVEFORM_Y_BOTTOM   = 54
 
 MIN_PPI_COUNT               = 20
+
+PROFILE_FILE            = "profile.json"
