@@ -25,4 +25,8 @@ PPG_WAVEFORM_Y_BOTTOM   = 54
 
 MIN_PPI_COUNT               = 20
 
+HISTORY_FILE            = "hrv_history.json"
+MAX_HISTORY_ENTRIES     = 10
 PROFILE_FILE            = "profile.json"
+
+TIMEZONE_OFFSET_H   = 3
