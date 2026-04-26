@@ -15,5 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Heart state from RMSSD against the age and gender norms of Nunan et al. (2010): Excellent, Good, Normal, Stressed or Fatigued.
 - User profile (name, age, gender and patient ID) stored on the device.
 - History of the last 10 measurements, stored as JSON with timestamps.
+- OLED screens for every part of the device, with bitmap icons, a scrolling menu and a live waveform, checked pixel by pixel against MicroPython's own font.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main

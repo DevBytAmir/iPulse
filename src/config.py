@@ -23,10 +23,14 @@ PPG_WAVEFORM_DECIMATION = 10     # samples averaged per column: 97 columns show 
 PPG_WAVEFORM_Y_TOP      = 16
 PPG_WAVEFORM_Y_BOTTOM   = 54
 
+HRV_COLLECTION_DURATION_S   = 30
 MIN_PPI_COUNT               = 20
 
 HISTORY_FILE            = "hrv_history.json"
 MAX_HISTORY_ENTRIES     = 10
 PROFILE_FILE            = "profile.json"
+PROFILE_NAME_MAX_LEN    = 20
 
 TIMEZONE_OFFSET_H   = 3
+
+SPINNER_STEP_MS     = 200
