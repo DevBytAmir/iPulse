@@ -16,5 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - User profile (name, age, gender and patient ID) stored on the device.
 - History of the last 10 measurements, stored as JSON with timestamps.
 - OLED screens for every part of the device, with bitmap icons, a scrolling menu and a live waveform, checked pixel by pixel against MicroPython's own font.
+- WiFi, NTP and MQTT: heart rate and HRV publishing, patient registration and records through the database topics, and Kubios analysis through the MQTT proxy.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main

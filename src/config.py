@@ -1,4 +1,8 @@
-"""All settings for iPulse: pins, timing, and signal thresholds."""
+"""All settings for iPulse: pins, timing, network, and signal thresholds.
+
+Edit the WiFi and MQTT values before deploying. Screen layout coordinates
+live in display_manager.py; every other number the firmware uses is here.
+"""
 
 PPG_ADC_PIN         = 26
 LED_HEARTBEAT_PIN   = 22
@@ -30,6 +34,29 @@ HISTORY_FILE            = "hrv_history.json"
 MAX_HISTORY_ENTRIES     = 10
 PROFILE_FILE            = "profile.json"
 PROFILE_NAME_MAX_LEN    = 20
+
+WIFI_SSID               = ""
+WIFI_PASSWORD           = ""
+WIFI_CONNECT_TIMEOUT_S  = 16
+
+MQTT_BROKER     = ""
+MQTT_PORT       = 1883
+MQTT_CLIENT_ID  = "ipulse"
+
+MQTT_TOPIC_HR   = "iPulse/heart_rate"
+MQTT_TOPIC_HRV  = "iPulse/hrv"
+
+MQTT_TOPIC_KUBIOS_REQUEST   = "kubios/request"
+MQTT_TOPIC_KUBIOS_RESPONSE  = "kubios/response"
+KUBIOS_RESPONSE_TIMEOUT_MS  = 30_000
+
+MQTT_TOPIC_DB_DEVICES_ADD   = "database/devices/add"
+MQTT_TOPIC_DB_PATIENTS_ADD  = "database/patients/add"
+MQTT_TOPIC_DB_RECORDS_ADD   = "database/records/add"
+MQTT_TOPIC_DB_RESPONSE      = "database/response"
+DB_RESPONSE_TIMEOUT_MS      = 5_000
+
+DEVICE_NAME     = "iPulse"
 
 TIMEZONE_OFFSET_H   = 3
 
