@@ -5,7 +5,23 @@ live in display_manager.py; every other number the firmware uses is here.
 """
 
 PPG_ADC_PIN         = 26
+BUTTON_UP_PIN       = 7
+BUTTON_DOWN_PIN     = 9
+BUTTON_SELECT_PIN   = 8
 LED_HEARTBEAT_PIN   = 22
+I2C_BUS             = 1
+I2C_SDA_PIN         = 14
+I2C_SCL_PIN         = 15
+
+ROT_A_PIN           = 10
+ROT_B_PIN           = 11
+ROT_PUSH_PIN        = 12
+ROT_DEBOUNCE_MS     = 5
+
+DISPLAY_WIDTH       = 128
+DISPLAY_HEIGHT      = 64
+DISPLAY_I2C_ADDR    = 0x3C
+DISPLAY_I2C_FREQ    = 400_000
 
 SAMPLE_RATE_HZ      = 250
 FIFO_CAPACITY       = 500
@@ -60,4 +76,9 @@ DEVICE_NAME     = "iPulse"
 
 TIMEZONE_OFFSET_H   = 3
 
+LOOP_TICK_MS        = 4
+SPLASH_DURATION_MS  = 2500
+DEBOUNCE_MS         = 220
+BPM_UPDATE_MS       = 1000
+WAVEFORM_REFRESH_MS = 50
 SPINNER_STEP_MS     = 200

@@ -17,5 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - History of the last 10 measurements, stored as JSON with timestamps.
 - OLED screens for every part of the device, with bitmap icons, a scrolling menu and a live waveform, checked pixel by pixel against MicroPython's own font.
 - WiFi, NTP and MQTT: heart rate and HRV publishing, patient registration and records through the database topics, and Kubios analysis through the MQTT proxy.
+- Menu state machine with rotary encoder and button input: heart rate, HRV analysis, history, Kubios, first-boot profile setup and settings, still working offline when the network is down.
+- Robot Framework acceptance tests for the heart rate, HRV and history flows.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main
