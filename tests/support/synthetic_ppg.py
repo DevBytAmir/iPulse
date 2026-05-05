@@ -14,6 +14,15 @@ def ppg_sample(t_seconds: float, bpm: float = 70.0, baseline: int = 32768, ampli
     return int(baseline + amplitude * wave**3)
 
 
+def ppg_window(sample_rate_hz: int, seconds: float, bpm: float = 70.0, baseline: int = 32768, amplitude: int = 8000) -> list:
+    """A full list of samples for `seconds` at `sample_rate_hz`."""
+    n = int(sample_rate_hz * seconds)
+    return [
+        ppg_sample(i / sample_rate_hz, bpm=bpm, baseline=baseline, amplitude=amplitude)
+        for i in range(n)
+    ]
+
+
 class BreathingPulse:
     """A pulse whose rate rises and falls with breathing, like a real heart.
 

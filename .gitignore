@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 .venv
 .pytest_cache/
+.benchmarks/
 output.xml
 log.html
 report.html
