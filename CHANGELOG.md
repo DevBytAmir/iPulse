@@ -20,5 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Menu state machine with rotary encoder and button input: heart rate, HRV analysis, history, Kubios, first-boot profile setup and settings, still working offline when the network is down.
 - Robot Framework acceptance tests for the heart rate, HRV and history flows.
 - Benchmarks for the per-sample signal processing and the HRV analysis, against time budgets taken from the sample rate.
+- `tools/simulate.py`, which runs the firmware on a PC with an emulated OLED and a synthetic pulse, and saves its screens and frames.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main

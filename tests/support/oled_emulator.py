@@ -2,11 +2,14 @@
 
 Drawing follows MicroPython's extmod/modframebuf.c, including its built-in
 8 x 8 font, so a screen rendered here matches the OLED pixel for pixel. The
-tests use it to check layouts.
+tests use it to check layouts, and tools/simulate.py uses it to record the
+firmware's screens as PNG images.
 """
 
+import struct
 import sys
 import types
+import zlib
 
 from .font_petme128_8x8 import FONT
 
@@ -135,3 +138,40 @@ def install() -> None:
     module.MONO_HLSB = MONO_HLSB
     module.MONO_VLSB = MONO_VLSB
     sys.modules["framebuf"] = module
+
+
+# Colours for the preview, by kind of pixel: (lines and shapes, text).
+# "colour" draws white text on a blue frame.
+BLUE, WHITE = (0x3D, 0xB8, 0xFF), (0xE6, 0xF0, 0xFA)
+PANELS = {
+    "colour": (BLUE, WHITE),
+    "blue": (BLUE, BLUE),
+    "white": (WHITE, WHITE),
+}
+OFF = (0x07, 0x09, 0x0E)
+GAP = (0x02, 0x03, 0x05)
+
+
+def to_png(frame, width=128, height=64, scale=6, panel="colour"):
+    """Encode a frame as a PNG that looks like a lit OLED, one square per pixel."""
+    colours = [bytes(OFF)] + [bytes(c) for c in PANELS[panel]]
+    gap = 1 if scale >= 4 else 0
+    rows = []
+    for y in range(height * scale):
+        py, in_y = divmod(y, scale)
+        row = bytearray([0])
+        for x in range(width * scale):
+            px, in_x = divmod(x, scale)
+            if in_x >= scale - gap or in_y >= scale - gap:
+                row += bytes(GAP)
+            else:
+                row += colours[frame[py * width + px]]
+        rows.append(bytes(row))
+
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    header = struct.pack(">IIBBBBB", width * scale, height * scale, 8, 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            + chunk(b"IDAT", zlib.compress(b"".join(rows), 9)) + chunk(b"IEND", b""))
