@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pc-side-tests:
+    name: Unit, benchmark and acceptance tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dev dependencies
+        run: python3 -m pip install -r requirements-dev.txt
+
+      - name: Check that every file compiles
+        run: python3 -m compileall -q boot.py main.py src lib tests tools
+
+      - name: Lint for unused imports and names
+        run: python3 -m pyflakes boot.py main.py src tests tools
+
+      - name: Run unit tests and benchmarks
+        run: python3 -m pytest tests/ -v
+
+      - name: Run acceptance tests
+        run: python3 -m robot --outputdir robot-output tests/robot/
+
+      - name: Upload Robot Framework report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-report
+          path: robot-output/
