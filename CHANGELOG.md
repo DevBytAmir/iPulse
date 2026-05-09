@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-05-09
+
 ### Added
 
 - PPG sampling at 250 Hz from the RP2040 PIO timer, with an interrupt-safe FIFO between the timer and the main loop.
@@ -25,4 +27,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions workflow that compiles, lints with pyflakes and runs every test suite on push and pull request.
 - README covering the hardware, wiring, configuration, signal processing, HRV metrics, MQTT topics, tests and the simulator.
 
-[Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main
+[Unreleased]: https://github.com/DevBytAmir/iPulse/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/iPulse/releases/tag/v1.0.0
