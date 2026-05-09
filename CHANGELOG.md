@@ -23,5 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tools/simulate.py`, which runs the firmware on a PC with an emulated OLED and a synthetic pulse, and saves its screens and frames.
 - `upload.sh` and `project.toml` for deploying to the Pico W with mpremote.
 - GitHub Actions workflow that compiles, lints with pyflakes and runs every test suite on push and pull request.
+- README covering the hardware, wiring, configuration, signal processing, HRV metrics, MQTT topics, tests and the simulator.
 
 [Unreleased]: https://github.com/DevBytAmir/iPulse/commits/main
